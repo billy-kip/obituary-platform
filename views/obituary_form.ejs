@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Obituary Management System</title>
+
+    <meta name="description" content="A secure online platform for creating and managing obituary records.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="bg-light">
+
+<!-- Navigation -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/">
+            🕊 Obituary Platform
+        </a>
+
+        <div>
+
+            <a href="/" class="btn btn-light me-2">
+                Home
+            </a>
+
+            <a href="/view_obituaries" class="btn btn-warning">
+                View Obituaries
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- Hero Section -->
+
+<section class="py-5 bg-primary text-white">
+
+    <div class="container text-center">
+
+        <h1 class="display-4 fw-bold mb-3">
+            Honoring Lives, Preserving Memories
+        </h1>
+
+        <p class="lead mx-auto" style="max-width:750px;">
+            Welcome to the Obituary Management System. This platform provides
+            a secure and organized way to create, manage, search, edit and
+            preserve obituary records for families, organizations and communities.
+        </p>
+
+        <div class="mt-4">
+
+            <a href="#submitForm" class="btn btn-light btn-lg me-2">
+                Submit an Obituary
+            </a>
+
+            <a href="/view_obituaries" class="btn btn-outline-light btn-lg">
+                View Obituaries
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Submission Form -->
+
+<div class="container my-5" id="submitForm">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h3 class="mb-0">
+                        Submit New Obituary
+                    </h3>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form action="/submit_obituary" method="POST" id="obituaryForm">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="name"
+                                class="form-control"
+                                placeholder="Enter full name"
+                                required>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Date of Birth
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="date_of_birth"
+                                    class="form-control"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Date of Death
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="date_of_death"
+                                    class="form-control"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Obituary Content
+                            </label>
+
+                            <textarea
+                                name="content"
+                                rows="7"
+                                class="form-control"
+                                placeholder="Write the obituary..."
+                                required></textarea>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Submitted By
+                            </label>
+
+                            <input
+                                type="text"
+                                name="author"
+                                class="form-control"
+                                placeholder="Author name"
+                                required>
+
+                        </div>
+
+                        <div class="d-grid gap-2">
+
+                            <button
+                                class="btn btn-primary btn-lg"
+                                type="submit">
+                                Submit Obituary
+                            </button>
+
+                            <button
+                                class="btn btn-outline-secondary"
+                                type="reset">
+                                Clear Form
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+
+<footer class="bg-dark text-white text-center py-4">
+
+    <div class="container">
+
+        <p class="mb-1">
+            <strong>Obituary Management System</strong>
+        </p>
+
+        <small>
+            © 2026 Obituary Management System 
+
+    </div>
+
+</footer>
+
+<script src="/js/validation.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

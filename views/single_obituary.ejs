@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= obituary.name %> | Obituary Platform</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="bg-light">
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/">
+            🕊 Obituary Platform
+        </a>
+
+        <div>
+
+            <a href="/" class="btn btn-light me-2">
+                Home
+            </a>
+
+            <a href="/view_obituaries" class="btn btn-warning">
+                View All
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h2 class="mb-0">
+                        <%= obituary.name %>
+                    </h2>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row mb-4">
+
+                        <div class="col-md-6">
+
+                            <p>
+                                <strong>Date of Birth</strong><br>
+                                <%= new Date(obituary.date_of_birth).toLocaleDateString() %>
+                            </p>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <p>
+                                <strong>Date of Death</strong><br>
+                                <%= new Date(obituary.date_of_death).toLocaleDateString() %>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <p>
+
+                            <strong>Submitted By</strong><br>
+
+                            <%= obituary.author %>
+
+                        </p>
+
+                    </div>
+
+                    <hr>
+
+                    <h4 class="mb-3">
+
+                        Obituary
+
+                    </h4>
+
+                    <div class="border rounded p-4 bg-light">
+
+                        <%= obituary.content %>
+
+                    </div>
+
+                    <div class="mt-4 d-flex justify-content-between">
+
+                        <a href="/view_obituaries"
+                           class="btn btn-secondary">
+                            ← Back
+                        </a>
+
+                        <div>
+
+                            <a href="/edit/<%= obituary.id %>"
+                               class="btn btn-warning">
+                                Edit
+                            </a>
+
+                            <a href="/delete/<%= obituary.id %>"
+                               class="btn btn-danger"
+                               onclick="return confirm('Delete this obituary?')">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="bg-dark text-white text-center py-3 mt-5">
+
+    <small>
+Obituary Management System
+    </small>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

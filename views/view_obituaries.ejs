@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Obituaries | Obituary Platform</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="bg-light">
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/">
+            🕊 Obituary Platform
+        </a>
+
+        <div>
+
+            <a href="/" class="btn btn-light me-2">
+                Home
+            </a>
+
+            <a href="/view_obituaries" class="btn btn-warning">
+                Refresh
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                All Submitted Obituaries
+            </h2>
+
+            <p class="text-muted mb-0">
+                View, edit, search and manage obituary records.
+            </p>
+
+        </div>
+
+        <a href="/" class="btn btn-success">
+            + Submit New Obituary
+        </a>
+
+    </div>
+
+    <!-- Search -->
+
+    <form action="/search" method="GET" class="mb-4">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                class="form-control"
+                name="keyword"
+                placeholder="Search by name...">
+
+            <button class="btn btn-primary">
+                Search
+            </button>
+
+        </div>
+
+    </form>
+
+    <% if (obituaries.length === 0) { %>
+
+        <div class="alert alert-warning text-center">
+
+            <h5>No obituaries found.</h5>
+
+            <a href="/" class="btn btn-primary mt-2">
+                Submit First Obituary
+            </a>
+
+        </div>
+
+    <% } else { %>
+
+    <div class="card shadow border-0">
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-striped align-middle mb-0">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>Name</th>
+                            <th>Date of Birth</th>
+                            <th>Date of Death</th>
+                            <th>Author</th>
+                            <th>Submitted</th>
+                            <th width="240">Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    <% obituaries.forEach(function(obituary){ %>
+
+                        <tr>
+
+                            <td>
+
+                                <a href="/obituary/<%= obituary.slug %>" class="text-decoration-none fw-bold">
+
+                                    <%= obituary.name %>
+
+                                </a>
+
+                            </td>
+
+                            <td>
+                                <%= new Date(obituary.date_of_birth).toLocaleDateString() %>
+                            </td>
+
+                            <td>
+                                <%= new Date(obituary.date_of_death).toLocaleDateString() %>
+                            </td>
+
+                            <td>
+                                <%= obituary.author %>
+                            </td>
+
+                            <td>
+                                <%= new Date(obituary.submission_date).toLocaleString() %>
+                            </td>
+
+                            <td>
+
+                                <a
+                                    href="/obituary/<%= obituary.slug %>"
+                                    class="btn btn-info btn-sm">
+
+                                    View
+
+                                </a>
+
+                                <a
+                                    href="/edit/<%= obituary.id %>"
+                                    class="btn btn-warning btn-sm">
+
+                                    Edit
+
+                                </a>
+
+                                <a
+                                    href="/delete/<%= obituary.id %>"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Are you sure you want to delete this obituary?');">
+
+                                    Delete
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <% } %>
+
+</div>
+
+<footer class="bg-dark text-white text-center py-3 mt-5">
+
+    <small>
+
+Obituary Management System
+
+    </small>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

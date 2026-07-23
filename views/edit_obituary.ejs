@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Obituary</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            Obituary Platform
+        </a>
+
+        <div>
+
+            <a href="/" class="btn btn-light me-2">
+                New Obituary
+            </a>
+
+            <a href="/view_obituaries" class="btn btn-warning">
+                View All
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-warning">
+
+                    <h3 class="mb-0">
+                        Edit Obituary
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form action="/edit/<%= obituary.id %>" method="POST">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="name"
+                                value="<%= obituary.name %>"
+                                required>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Date of Birth
+                                </label>
+
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    name="date_of_birth"
+                                    value="<%= obituary.date_of_birth.toISOString().split('T')[0] %>"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Date of Death
+                                </label>
+
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    name="date_of_death"
+                                    value="<%= obituary.date_of_death.toISOString().split('T')[0] %>"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Obituary Content
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                name="content"
+                                rows="6"
+                                required><%= obituary.content %></textarea>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Author
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="author"
+                                value="<%= obituary.author %>"
+                                required>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+
+                            <a href="/view_obituaries" class="btn btn-secondary">
+                                Cancel
+                            </a>
+
+                            <button type="submit" class="btn btn-primary">
+                                Update Obituary
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="bg-dark text-white text-center py-3 mt-5">
+
+    <small>
+        Obituary Management System
+    </small>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
